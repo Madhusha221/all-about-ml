@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Play Prediction System</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Play Prediction System</h1>
+
+        <p>
+            Enter the weather details to predict
+            whether playing is recommended.
+        </p>
+
+        <!-- Prediction Form -->
+        <form action="/predict" method="POST">
+
+            <!-- Weather -->
+            <label for="weather">Weather:</label>
+
+            <select name="weather" id="weather" required>
+                <option value="">Select Weather</option>
+                <option value="Sunny">Sunny</option>
+                <option value="Cloudy">Cloudy</option>
+                <option value="Rainy">Rainy</option>
+            </select>
+
+
+            <!-- Temperature -->
+            <label for="temperature">Temperature (°C):</label>
+
+            <input
+                type="number"
+                name="temperature"
+                id="temperature"
+                placeholder="Enter temperature"
+                step="any"
+                required
+            >
+
+
+            <!-- Humidity -->
+            <label for="humidity">Humidity (%):</label>
+
+            <input
+                type="number"
+                name="humidity"
+                id="humidity"
+                placeholder="Enter humidity"
+                min="0"
+                max="100"
+                step="any"
+                required
+            >
+
+
+            <!-- Wind -->
+            <label for="wind">Wind:</label>
+
+            <select name="wind" id="wind" required>
+                <option value="">Select Wind</option>
+                <option value="Weak">Weak</option>
+                <option value="Strong">Strong</option>
+            </select>
+
+
+            <!-- Submit Button -->
+            <button type="submit">
+                Predict Play
+            </button>
+
+        </form>
+
+
+        <!-- Display Prediction -->
+        {% if prediction %}
+
+            <div class="result">
+                <h3>Prediction Result</h3>
+                <p>{{ prediction }}</p>
+            </div>
+
+        {% endif %}
+
+
+    </div>
+
+</body>
+</html>

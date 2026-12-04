@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight Delay Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Flight Delay Prediction</h1>
+        <p>Random Forest Machine Learning</p>
+
+        <form action="/predict" method="POST">
+
+            <label>Airline</label>
+            <select name="airline" required>
+                <option value="">Select Airline</option>
+                <option value="Indigo">Indigo</option>
+                <option value="AirIndia">Air India</option>
+                <option value="Vistara">Vistara</option>
+            </select>
+
+            <label>Flight Distance (KM)</label>
+            <input type="number" name="distance"
+                   placeholder="Enter flight distance"
+                   min="1" required>
+
+            <label>Weather Condition</label>
+            <select name="weather" required>
+                <option value="">Select Weather</option>
+                <option value="Clear">Clear</option>
+                <option value="Cloudy">Cloudy</option>
+                <option value="Rainy">Rainy</option>
+            </select>
+
+            <label>Airport Traffic</label>
+            <select name="traffic" required>
+                <option value="">Select Traffic</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <button type="submit">Predict Flight Status</button>
+
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <h2>Prediction Result</h2>
+            <h3>{{ prediction }}</h3>
+            <p>Prediction saved successfully in MongoDB!</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
+
+

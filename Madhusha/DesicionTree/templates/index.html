@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Car Purchase Prediction</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: #eef2f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 70px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        h3 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Car Purchase Prediction</h2>
+
+        <form action="/predict" method="POST">
+
+            <label>Age</label>
+            <input
+                type="number"
+                name="age"
+                min="18"
+                required
+            >
+
+            <label>Salary</label>
+            <input
+                type="number"
+                name="salary"
+                min="0"
+                required
+            >
+
+            <label>Previous Car</label>
+
+            <select name="previous_car" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <button type="submit">Predict</button>
+
+        </form>
+
+        {% if prediction %}
+            <h3>Purchase Prediction: {{ prediction }}</h3>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

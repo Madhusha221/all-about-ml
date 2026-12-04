@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Fruit Quality Prediction</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: #f0f4f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 60px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: green;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background-color: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            text-align: center;
+            background-color: #e4f5e4;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Fruit Quality Prediction</h2>
+
+        <form action="/predict" method="POST">
+
+            <label>Weight (grams)</label>
+
+            <input type="number"
+                   name="weight"
+                   step="any"
+                   required>
+
+
+            <label>Color Score</label>
+
+            <input type="number"
+                   name="color_score"
+                   step="any"
+                   required>
+
+
+            <label>Firmness</label>
+
+            <input type="number"
+                   name="firmness"
+                   step="any"
+                   required>
+
+
+            <label>Sugar Brix</label>
+
+            <input type="number"
+                   name="sugar_brix"
+                   step="any"
+                   required>
+
+
+            <button type="submit">
+                Predict Fruit Quality
+            </button>
+
+        </form>
+
+
+        {% if prediction %}
+
+        <div class="result">
+
+            Predicted Quality: {{ prediction }}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

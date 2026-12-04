@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Customer Purchase Prediction</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: #f0f4f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 60px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: green;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background-color: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            text-align: center;
+            background-color: #e4f5e4;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Customer Purchase Prediction</h2>
+
+        <form action="/predict" method="POST">
+
+            <label>Age</label>
+            <input type="number"
+                   name="age"
+                   min="1"
+                   required>
+
+
+            <label>Salary</label>
+            <input type="number"
+                   name="salary"
+                   step="any"
+                   min="0"
+                   required>
+
+
+            <label>Occupation</label>
+            <select name="occupation" required>
+                <option value="Student">Student</option>
+                <option value="Employee">Employee</option>
+                <option value="Business">Business</option>
+            </select>
+
+
+            <label>City</label>
+            <select name="city" required>
+                <option value="Bangalore">Bangalore</option>
+                <option value="Mysore">Mysore</option>
+                <option value="Hubli">Hubli</option>
+            </select>
+
+
+            <label>Owns Car</label>
+            <select name="owns_car" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+
+            <button type="submit">
+                Predict Purchase
+            </button>
+
+        </form>
+
+
+        {% if prediction %}
+
+        <div class="result">
+
+            Predicted Purchase: {{ prediction }}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

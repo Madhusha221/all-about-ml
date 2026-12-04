@@ -1,0 +1,127 @@
+
+/* General body styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eaf1f8;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* Main container */
+.container {
+    width: 400px;
+    max-width: calc(100% - 40px);
+    margin: 60px auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    color: #173b67;
+    margin-bottom: 10px;
+}
+
+/* Paragraph */
+p {
+    text-align: center;
+    color: #777777;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #333333;
+}
+
+/* Input and dropdown */
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Input focus effect */
+input:focus,
+select:focus {
+    border-color: #1769aa;
+    box-shadow: 0 0 5px rgba(23, 105, 170, 0.3);
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    background-color: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #104b7c;
+    transform: translateY(-2px);
+}
+
+
+button:active {
+    transform: translateY(0);
+}
+
+.result {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #e3f2fd;
+    border-radius: 8px;
+    text-align: center;
+    color: #173b67;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #1769aa;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+    .container {
+        width: auto;
+        max-width: none;
+        margin: 20px;
+        padding: 20px;
+    }
+
+
+    h1 {
+        font-size: 24px;
+    }
+}

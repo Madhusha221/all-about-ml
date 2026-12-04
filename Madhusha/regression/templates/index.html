@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Student Pass Prediction</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            width: 420px;
+            background-color: white;
+            padding: 40px 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 27px;
+        }
+
+        p {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin: 15px 0 8px;
+            color: #444;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102,126,234,0.4);
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+
+        h3 {
+            color: green;
+            margin-top: 20px;
+            background-color: #e8f8ee;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #999;
+            font-size: 12px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>🎓 Student Pass Prediction</h2>
+
+        <p>Enter your academic details to predict your result</p>
+
+        <form action="/predict" method="POST">
+
+            <label>Study Hours:</label>
+
+            <input type="number"
+                   name="study_hours"
+                   step="any"
+                   placeholder="Enter study hours"
+                   required>
+
+            <label>Attendance (%):</label>
+
+            <input type="number"
+                   name="attendance"
+                   step="any"
+                   min="0"
+                   max="100"
+                   placeholder="Enter attendance percentage"
+                   required>
+
+            <button type="submit">Predict Result</button>
+
+        </form>
+
+        {% if result %}
+
+            <h3>Prediction: {{ result }}</h3>
+
+            <h3>Pass Probability: {{ probability }}%</h3>
+
+        {% endif %}
+
+        <div class="footer">
+            Student Performance Prediction System
+        </div>
+
+    </div>
+
+</body>
+</html>
